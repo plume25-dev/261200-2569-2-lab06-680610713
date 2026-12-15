@@ -1,21 +1,21 @@
-/** Shared part of all accessories: the name. */
+/** ส่วนที่ accessory ทุกชิ้นมีเหมือนกัน คือชื่อ */
 public abstract class BaseAccessory implements Accessory {
     private final String name;
 
     /**
-     * Creates an accessory with the given name.
-     * requires: name is not null
+     * สร้าง accessory ด้วยชื่อที่กำหนด
+     * requires: name ต้องไม่เป็น null
      *
-     * @param name the name of the accessory
+     * @param name ชื่อของ accessory
      */
     protected BaseAccessory(String name) {
         this.name = name;
     }
 
     /**
-     * Gets the name of this accessory.
+     * คืนชื่อของ accessory นี้
      *
-     * @return the name given at construction
+     * @return ชื่อที่กำหนดตอนสร้าง
      */
     @Override
     public String getName() {
@@ -23,9 +23,9 @@ public abstract class BaseAccessory implements Accessory {
     }
 
     /**
-     * Describes this accessory.
+     * อธิบาย accessory นี้เป็นข้อความ
      *
-     * @return the same text as getName()
+     * @return ข้อความเดียวกับ getName()
      */
     @Override
     public String toString() {

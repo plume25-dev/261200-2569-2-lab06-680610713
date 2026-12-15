@@ -1,9 +1,9 @@
-/** Something a character can wear. */
+/** ของที่ตัวละครสวมใส่ได้ */
 public interface Accessory {
     /**
-     * Gets the name of this accessory.
+     * คืนชื่อของ accessory นี้
      *
-     * @return the name, never null
+     * @return ชื่อ ไม่มีทางเป็น null
      */
     String getName();
 }

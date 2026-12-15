@@ -1,9 +1,9 @@
-/** An accessory that adds defense power to its wearer. */
+/** accessory ที่เพิ่มพลังป้องกันให้คนที่สวม */
 public interface DefenseAccessory extends Accessory {
     /**
-     * Gets the defense power added to the wearer.
+     * คืนพลังป้องกันที่เพิ่มให้คนที่สวม
      *
-     * @return the bonus, never negative
+     * @return ค่าโบนัส ไม่มีทางติดลบ
      */
     int getDefenseBonus();
 }

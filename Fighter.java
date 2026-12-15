@@ -1,13 +1,13 @@
-/** A character who fights with weapons. */
+/** ตัวละครที่ต่อสู้ด้วยอาวุธ */
 public interface Fighter extends Character {
     /**
-     * Strikes the target with this fighter's attack power.
-     * requires: target is not null
-     * effects: HP of target decreases by the returned value
+     * โจมตีเป้าหมายด้วยพลังโจมตีของนักสู้คนนี้
+     * requires: target ต้องไม่เป็น null
+     * effects: HP ของ target ลดลงเท่ากับค่าที่คืน
      *
-     * @param target the character to hit
-     * @return 0 if this fighter or the target is dead; otherwise the HP
-     *         lost by target, i.e. target.takeDamage(getAttack())
+     * @param target ตัวละครที่จะโจมตี
+     * @return 0 ถ้านักสู้คนนี้หรือ target ตายแล้ว; ไม่เช่นนั้นคือ HP
+     *         ที่ target เสียไป นั่นคือ target.takeDamage(getAttack())
      */
     int attack(Character target);
 }

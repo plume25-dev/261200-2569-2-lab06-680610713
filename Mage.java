@@ -1,25 +1,25 @@
-/** A character who fights with spells that cost MP. */
+/** ตัวละครที่ต่อสู้ด้วยเวทซึ่งต้องใช้ MP */
 public interface Mage extends Character {
-    /** MP spent on each spell that is actually cast. */
+    /** MP ที่ใช้ต่อการร่ายเวทหนึ่งครั้งที่ร่ายสำเร็จ */
     int SPELL_COST = 10;
 
     /**
-     * Gets the current MP.
+     * คืน MP ตอนนี้
      *
-     * @return current MP, never negative
+     * @return MP ปัจจุบัน ไม่มีทางติดลบ
      */
     int getMp();
 
     /**
-     * Casts an attack spell with twice this mage's attack power.
-     * The target's defense still applies.
-     * requires: target is not null
-     * effects: if the spell is cast, MP decreases by SPELL_COST and HP of
-     * target decreases by the returned value; otherwise nothing changes
+     * ร่ายเวทโจมตีด้วยพลังสองเท่าของพลังโจมตีของจอมเวทย์
+     * พลังป้องกันของเป้าหมายยังมีผลอยู่
+     * requires: target ต้องไม่เป็น null
+     * effects: ถ้าร่ายเวทได้ MP ลดลง SPELL_COST และ HP ของ target ลดลงเท่ากับ
+     * ค่าที่คืน; ถ้าร่ายไม่ได้ ไม่มีอะไรเปลี่ยน
      *
-     * @param target the character to hit
-     * @return 0 (spell not cast) if getMp() &lt; SPELL_COST or this mage or
-     *         the target is dead; otherwise the HP lost by target, i.e.
+     * @param target ตัวละครที่จะโจมตี
+     * @return 0 (ไม่ได้ร่าย) ถ้า getMp() &lt; SPELL_COST หรือจอมเวทย์หรือ
+     *         target ตายแล้ว; ไม่เช่นนั้นคือ HP ที่ target เสียไป นั่นคือ
      *         target.takeDamage(2 * getAttack())
      */
     int castSpell(Character target);

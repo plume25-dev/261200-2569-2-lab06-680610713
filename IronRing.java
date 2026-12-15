@@ -1,14 +1,12 @@
-/** A ring that adds 5 defense power. */
+/** แหวนที่เพิ่มพลังป้องกัน 5 */
 public class IronRing extends BaseAccessory implements DefenseAccessory {
-    /**
-     * Creates a ring named "Iron Ring".
-     */
+    /** สร้างแหวนชื่อ "Iron Ring" */
     public IronRing() {
         super("Iron Ring");
     }
 
     /**
-     * Gets the defense power added by this ring.
+     * คืนพลังป้องกันที่แหวนวงนี้เพิ่มให้
      *
      * @return 5
      */

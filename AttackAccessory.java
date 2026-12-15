@@ -1,9 +1,9 @@
-/** An accessory that adds attack power to its wearer. */
+/** accessory ที่เพิ่มพลังโจมตีให้คนที่สวม */
 public interface AttackAccessory extends Accessory {
     /**
-     * Gets the attack power added to the wearer.
+     * คืนพลังโจมตีที่เพิ่มให้คนที่สวม
      *
-     * @return the bonus, never negative
+     * @return ค่าโบนัส ไม่มีทางติดลบ
      */
     int getAttackBonus();
 }

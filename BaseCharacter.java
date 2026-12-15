@@ -2,9 +2,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Shared part of all characters: name, HP, base stats, worn accessories,
- * stat calculation and taking damage. A new job only needs to extend this
- * class and add its own way of attacking.
+ * ส่วนที่ตัวละครทุกอาชีพมีเหมือนกัน: ชื่อ, HP, ค่าพลังพื้นฐาน, accessory ที่สวม,
+ * การคำนวณค่าพลัง และการรับดาเมจ อาชีพใหม่แค่ extends คลาสนี้
+ * แล้วเขียนท่าโจมตีของตัวเองเพิ่ม
  */
 public abstract class BaseCharacter implements Character {
     private final String name;
@@ -14,13 +14,13 @@ public abstract class BaseCharacter implements Character {
     private final List<Accessory> accessories = new ArrayList<>();
 
     /**
-     * Creates a character who wears no accessories.
-     * requires: name is not null, hp > 0, baseAttack >= 0, baseDefense >= 0
+     * สร้างตัวละครที่ยังไม่ได้สวม accessory
+     * requires: name ต้องไม่เป็น null, hp &gt; 0, baseAttack &gt;= 0, baseDefense &gt;= 0
      *
-     * @param name        the name of the character
-     * @param hp          starting HP
-     * @param baseAttack  attack power without accessories
-     * @param baseDefense defense power without accessories
+     * @param name        ชื่อตัวละคร
+     * @param hp          HP ตอนเริ่ม
+     * @param baseAttack  พลังโจมตีไม่รวม accessory
+     * @param baseDefense พลังป้องกันไม่รวม accessory
      */
     protected BaseCharacter(String name, int hp, int baseAttack, int baseDefense) {
         this.name = name;
@@ -30,9 +30,9 @@ public abstract class BaseCharacter implements Character {
     }
 
     /**
-     * Gets the name given at construction.
+     * คืนชื่อที่กำหนดตอนสร้าง
      *
-     * @return the name of this character
+     * @return ชื่อของตัวละครนี้
      */
     @Override
     public String getName() {
@@ -40,9 +40,9 @@ public abstract class BaseCharacter implements Character {
     }
 
     /**
-     * Gets the current HP.
+     * คืน HP ตอนนี้
      *
-     * @return current HP, between 0 and the starting HP, inclusive
+     * @return HP ปัจจุบัน อยู่ระหว่าง 0 ถึง HP ตอนเริ่ม (รวมค่าขอบ)
      */
     @Override
     public int getHp() {
@@ -50,9 +50,9 @@ public abstract class BaseCharacter implements Character {
     }
 
     /**
-     * Gets the attack power including accessories.
+     * คืนพลังโจมตีรวม accessory
      *
-     * @return baseAttack plus getAttackBonus() of every worn AttackAccessory
+     * @return baseAttack บวก getAttackBonus() ของ AttackAccessory ทุกชิ้นที่สวม
      */
     @Override
     public int getAttack() {
@@ -66,9 +66,9 @@ public abstract class BaseCharacter implements Character {
     }
 
     /**
-     * Gets the defense power including accessories.
+     * คืนพลังป้องกันรวม accessory
      *
-     * @return baseDefense plus getDefenseBonus() of every worn DefenseAccessory
+     * @return baseDefense บวก getDefenseBonus() ของ DefenseAccessory ทุกชิ้นที่สวม
      */
     @Override
     public int getDefense() {
@@ -82,13 +82,13 @@ public abstract class BaseCharacter implements Character {
     }
 
     /**
-     * Takes a hit.
+     * รับการโจมตี
      * requires: amount &gt;= 0
-     * effects: HP decreases by the returned value
+     * effects: HP ลดลงเท่ากับค่าที่คืน
      *
-     * @param amount power of the hit before defense is applied
-     * @return 0 if already dead; otherwise max(1, amount - getDefense()),
-     *         capped at the HP before the hit
+     * @param amount พลังของการโจมตี ก่อนหักพลังป้องกัน
+     * @return 0 ถ้าตายแล้ว; ไม่เช่นนั้นคือ max(1, amount - getDefense())
+     *         แต่ไม่เกิน HP ก่อนโดนโจมตี
      */
     @Override
     public int takeDamage(int amount) {
@@ -96,18 +96,18 @@ public abstract class BaseCharacter implements Character {
             return 0;
         }
         int damage = Math.max(1, amount - getDefense());
-        damage = Math.min(damage, hp);   // HP never goes below 0
+        damage = Math.min(damage, hp);   // HP ไม่มีทางต่ำกว่า 0
         hp -= damage;
         return damage;
     }
 
     /**
-     * Wears an accessory.
-     * effects: accessory is added only if the result is true
+     * สวม accessory
+     * effects: เพิ่ม accessory เข้าไปเฉพาะเมื่อผลเป็น true
      *
-     * @param accessory the accessory to wear
-     * @return false if accessory is null, MAX_ACCESSORIES are already
-     *         worn, or this very object is already worn; true otherwise
+     * @param accessory accessory ที่จะสวม
+     * @return false ถ้า accessory เป็น null, สวมครบ MAX_ACCESSORIES ชิ้นแล้ว
+     *         หรือ object ชิ้นนี้สวมอยู่แล้ว; นอกนั้น true
      */
     @Override
     public boolean equip(Accessory accessory) {
@@ -121,26 +121,26 @@ public abstract class BaseCharacter implements Character {
     }
 
     /**
-     * Tells whether this character can strike the target right now.
-     * Used by every kind of attack so the check is written only once.
-     * requires: target is not null
+     * บอกว่าตอนนี้ตัวละครนี้โจมตีเป้าหมายได้หรือไม่
+     * ท่าโจมตีทุกแบบใช้ method นี้ เพื่อให้เขียนการตรวจไว้ที่เดียว
+     * requires: target ต้องไม่เป็น null
      *
-     * @param target the intended target
-     * @return true iff both this character and target are alive
+     * @param target เป้าหมายที่ต้องการโจมตี
+     * @return true ก็ต่อเมื่อทั้งตัวละครนี้และ target ยังมีชีวิตอยู่
      */
     protected boolean canTarget(Character target) {
         return isAlive() && target.isAlive();
     }
 
     /**
-     * Sends a hit of the given power to the target.
-     * Used by every kind of attack so the check is written only once.
-     * requires: target is not null, power >= 0
-     * effects: HP of target decreases by the returned value
+     * ส่งการโจมตีด้วยพลังที่กำหนดไปที่เป้าหมาย
+     * ท่าโจมตีทุกแบบใช้ method นี้ เพื่อให้เขียนการตรวจไว้ที่เดียว
+     * requires: target ต้องไม่เป็น null, power &gt;= 0
+     * effects: HP ของ target ลดลงเท่ากับค่าที่คืน
      *
-     * @param target the character to hit
-     * @param power  power of the hit before the target's defense
-     * @return 0 if canTarget(target) is false; otherwise target.takeDamage(power)
+     * @param target ตัวละครที่จะโจมตี
+     * @param power  พลังของการโจมตี ก่อนหักพลังป้องกันของ target
+     * @return 0 ถ้า canTarget(target) เป็น false; ไม่เช่นนั้นคือ target.takeDamage(power)
      */
     protected int hit(Character target, int power) {
         if (!canTarget(target)) {
@@ -150,11 +150,10 @@ public abstract class BaseCharacter implements Character {
     }
 
     /**
-     * Describes this character in one line.
+     * อธิบายตัวละครนี้ในหนึ่งบรรทัด
      *
-     * @return "NAME (CLASS) HP h ATK a DEF d [ACCESSORIES]" where CLASS is
-     *         the simple class name and ACCESSORIES is the worn accessories
-     *         in the order they were worn, separated by ", "
+     * @return "NAME (CLASS) HP h ATK a DEF d [ACCESSORIES]" โดย CLASS คือชื่อคลาสจริง
+     *         และ ACCESSORIES คือ accessory ที่สวม เรียงตามลำดับที่สวม คั่นด้วย ", "
      */
     @Override
     public String toString() {

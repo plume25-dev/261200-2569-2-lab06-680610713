@@ -1,13 +1,13 @@
 import java.util.List;
 
-/** Demonstrates how characters and accessories interact. */
+/** ตัวอย่างการทำงานร่วมกันของตัวละครและ accessory */
 public class Lab05 {
     /**
-     * Runs the demonstration.
-     * effects: prints the demonstration to standard output; creates only
-     * its own local objects
+     * รันตัวอย่าง
+     * effects: พิมพ์ผลตัวอย่างออกทางหน้าจอ (standard output) และสร้างเฉพาะ
+     * object ที่ใช้ภายใน method นี้เอง
      *
-     * @param args ignored
+     * @param args ไม่ได้ใช้
      */
     public static void main(String[] args) {
         Knight arthur = new Knight("Arthur");

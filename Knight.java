@@ -1,23 +1,23 @@
-/** A knight: lots of HP and a strong attack, but no spells. */
+/** อัศวิน: HP เยอะและโจมตีแรง แต่ร่ายเวทไม่ได้ */
 public class Knight extends BaseCharacter implements Fighter {
     /**
-     * Creates a knight with HP 120, attack 30 and defense 15.
-     * requires: name is not null
+     * สร้างอัศวิน HP 120, พลังโจมตี 30 และพลังป้องกัน 15
+     * requires: name ต้องไม่เป็น null
      *
-     * @param name the name of the knight
+     * @param name ชื่อของอัศวิน
      */
     public Knight(String name) {
         super(name, 120, 30, 15);   // HP, ATK, DEF
     }
 
     /**
-     * Strikes the target with this knight's attack power.
-     * requires: target is not null
-     * effects: HP of target decreases by the returned value
+     * โจมตีเป้าหมายด้วยพลังโจมตีของอัศวิน
+     * requires: target ต้องไม่เป็น null
+     * effects: HP ของ target ลดลงเท่ากับค่าที่คืน
      *
-     * @param target the character to hit
-     * @return 0 if this knight or target is dead; otherwise the HP lost by
-     *         target, i.e. target.takeDamage(getAttack())
+     * @param target ตัวละครที่จะโจมตี
+     * @return 0 ถ้าอัศวินหรือ target ตายแล้ว; ไม่เช่นนั้นคือ HP ที่ target
+     *         เสียไป นั่นคือ target.takeDamage(getAttack())
      */
     @Override
     public int attack(Character target) {

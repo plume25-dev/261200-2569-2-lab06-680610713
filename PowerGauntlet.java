@@ -1,14 +1,12 @@
-/** A gauntlet that adds 10 attack power. */
+/** ถุงมือที่เพิ่มพลังโจมตี 10 */
 public class PowerGauntlet extends BaseAccessory implements AttackAccessory {
-    /**
-     * Creates a gauntlet named "Power Gauntlet".
-     */
+    /** สร้างถุงมือชื่อ "Power Gauntlet" */
     public PowerGauntlet() {
         super("Power Gauntlet");
     }
 
     /**
-     * Gets the attack power added by this gauntlet.
+     * คืนพลังโจมตีที่ถุงมือนี้เพิ่มให้
      *
      * @return 10
      */
