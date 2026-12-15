@@ -1,7 +1,14 @@
 import java.util.List;
 
+/** Demonstrates how characters and accessories interact. */
 public class Lab05 {
-
+    /**
+     * Runs the demonstration.
+     * effects: prints the demonstration to standard output; creates only
+     * its own local objects
+     *
+     * @param args ignored
+     */
     public static void main(String[] args) {
         Knight arthur = new Knight("Arthur");
         BlackMage vivi = new BlackMage("Vivi");
